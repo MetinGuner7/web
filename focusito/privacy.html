@@ -186,7 +186,7 @@
             <!-- English Content -->
             <div id="lang-en" class="lang-content active">
                 <div class="highlight">
-                    <p><strong>Summary:</strong> Your focus sessions and preferences are stored on your device. Focusito does not collect your name, contacts, location or media. When an AI insight is generated, the numeric metrics of that session are sent to our server and to Google Gemini — see section 4.4.</p>
+                    <p><strong>Summary:</strong> Focusito stores your focus records and preferences on your device. We use your account information to sign you in. With Premium, signing out backs up eligible sessions and notes to your account, and signing back in can restore them. See sections 4.5 and 4.6.</p>
                 </div>
 
                 <h2>1. Introduction</h2>
@@ -195,21 +195,20 @@
                 <h2>2. Information We Do NOT Collect</h2>
                 <p>Focusito is designed with privacy in mind. We do not collect:</p>
                 <ul>
-                    <li>Your name, phone number, or postal address</li>
+                    <li>Your phone number or postal address</li>
                     <li>Location data</li>
                     <li>Contacts or address book information</li>
-                    <li>Photos, videos, or media files</li>
-                    <li>The written notes and feedback you add to a session — these never leave your device</li>
+                    <li>Photos, videos, or media from your device library</li>
                 </ul>
 
                 <h2>3. Information Stored on Your Device</h2>
-                <p>The following data is written to your device and stays there:</p>
+                <p>Focusito stores the following data on your device:</p>
                 <ul>
                     <li><strong>Focus Sessions:</strong> Duration, completion status, and feedback you provide</li>
                     <li><strong>App Preferences:</strong> Timer settings, theme preferences, language selection</li>
                     <li><strong>Statistics:</strong> Your focus history and progress data</li>
                 </ul>
-                <p>This data remains on your device and is deleted when you uninstall the app. The one exception is described in section 4.4: to produce an AI insight, the numeric metrics of a session are sent to our server and on to Google Gemini. Your written feedback is not part of that request.</p>
+                <p>Uninstalling Focusito removes local app records. Account data and Premium backups are retained in the cloud until deleted. Sections 4.4 and 4.6 describe the data sent off your device for AI insights and backups.</p>
 
                 <h2>4. Third-Party Services</h2>
                 <p>We use the following third-party services to improve app functionality:</p>
@@ -242,7 +241,7 @@
                 </ul>
 
                 <h3>4.4 AI Insights (Google Gemini via our Firebase server)</h3>
-                <p>Focusito can generate written feedback about a focus session, your week, your month, and your streak. To do this, the app sends the metrics of the relevant session(s) to our own Firebase Cloud Function, which forwards them to Google Gemini and returns the generated text. What is sent:</p>
+                <p>In versions that offer AI insights, Focusito sends relevant focus metrics to our Firebase Cloud Function. The function forwards the metrics needed for the insight to Google Gemini. These metrics can include:</p>
                 <ul>
                     <li>Planned and actual session duration</li>
                     <li>Whether the session was completed</li>
@@ -253,13 +252,16 @@
                     <li>Your app language, so the response comes back in that language</li>
                 </ul>
                 <p>What is <strong>not</strong> sent: your name, your email address, the written feedback or notes you typed, your location, and your device identifiers.</p>
-                <p>The request is authenticated, so it is associated with your Focusito account identifier (see 4.5) for the purpose of enforcing daily usage limits. A request is made when you finish a focus session — whether you completed it or stopped it early — and when you open a weekly, monthly or streak report, and only while you have remaining daily quota. When you are offline or out of quota, nothing is sent.</p>
+                <p>The request is authenticated, so it is associated with your Focusito account identifier (see 4.5) for the purpose of enforcing daily usage limits. This processing applies when an AI insight is generated.</p>
 
                 <h3>4.5 Firebase Authentication (Google)</h3>
-                <p>Focusito requires you to sign in with Google or Apple. We use Firebase Authentication for this, which means the e-mail address associated with the account you choose becomes visible to us. This identifier is what lets us apply your subscription status and your daily AI usage limits, and lets your data follow you to a new device. We do not receive your password — sign-in is handled entirely by Google or Apple.</p>
+                <p>Focusito uses Firebase Authentication for email and password, Google, or Apple sign-in, depending on your platform. We use your account ID, email address, and any display name or profile photo URL provided for your account to manage access and subscriptions. Firebase or the selected provider handles your sign-in credentials.</p>
+
+                <h3>4.6 Cloud Firestore backups and linked devices (Google)</h3>
+                <p>For Premium accounts, signing out uploads eligible focus sessions, session feedback, session and monthly notes, and your saved focus intention to Cloud Firestore under your account ID. Signing in can restore that data on another device. We also store linked-device identifiers and notification tokens when available to manage device access and deliver notifications.</p>
 
                 <h2>5. Data Security</h2>
-                <p>Your sessions and statistics live on your device, so their security depends largely on your device's security measures. The requests described in section 4 travel over encrypted connections. We recommend:</p>
+                <p>Local records are protected by your device security settings. Cloud backups are associated with your Focusito account. The requests described in section 4 travel over encrypted connections. We recommend:</p>
                 <ul>
                     <li>Using a device passcode or biometric lock</li>
                     <li>Keeping your device's operating system updated</li>
@@ -275,10 +277,14 @@
                 <p>You have the right to:</p>
                 <ul>
                     <li><strong>Delete your local data:</strong> Uninstalling the app removes everything stored on the device — your sessions, statistics and preferences</li>
-                    <li><strong>Delete your account:</strong> Uninstalling does not remove your account identifier or your usage counters from our server. Contact us at the address below and we will delete them</li>
-                    <li><strong>Opt-out of analytics:</strong> You can limit ad tracking in your device settings</li>
+                    <li><strong>Delete your account and cloud data:</strong> Follow the instructions below</li>
                     <li><strong>Request information:</strong> Contact us with any privacy-related questions</li>
                 </ul>
+
+                <h3 id="account-deletion">Delete your Focusito account</h3>
+                <p>In Focusito, open Settings and choose Delete Account. You may be asked to verify your identity again. If you cannot open the app, <a href="mailto:mtngnr7@gmail.com?subject=Focusito%20account%20deletion">email us to request account deletion</a> from the address associated with your Focusito account. Do not send your password.</p>
+                <p>Account deletion removes your sign-in and triggers removal of your Focusito cloud backup and related account records. App Store and Google Play subscriptions are managed separately in your store account.</p>
+                <p>If automatic revocation is unavailable, you can <a href="https://support.apple.com/102571">remove Focusito’s Sign in with Apple access</a> in your Apple Account settings after deleting your Focusito account.</p>
 
                 <div class="contact">
                     <h3>Contact Us</h3>
@@ -290,7 +296,7 @@
             <!-- Turkish Content -->
             <div id="lang-tr" class="lang-content">
                 <div class="highlight">
-                    <p><strong>Özet:</strong> Odak seanslarınız ve tercihleriniz cihazınızda saklanır. Focusito adınızı, kişilerinizi, konumunuzu veya medya dosyalarınızı toplamaz. Bir yapay zekâ yorumu üretildiğinde ise o seansın sayısal verileri sunucumuza ve Google Gemini'ye gönderilir — bkz. bölüm 4.4.</p>
+                    <p><strong>Özet:</strong> Focusito, odak kayıtlarınızı ve tercihlerinizi cihazınızda saklar. Giriş yapabilmeniz için hesap bilgilerinizi kullanırız. Premium ile çıkış yaptığınızda uygun seans ve notlar hesabınıza yedeklenir. Tekrar giriş yaptığınızda bu kayıtlar geri yüklenebilir. Ayrıntılar 4.5 ve 4.6. bölümlerde yer alır.</p>
                 </div>
 
                 <h2>1. Giriş</h2>
@@ -299,21 +305,20 @@
                 <h2>2. Toplamadığımız Bilgiler</h2>
                 <p>Focusito gizlilik odaklı tasarlanmıştır. Şunları toplamıyoruz:</p>
                 <ul>
-                    <li>Adınız, telefon numaranız veya posta adresiniz</li>
+                    <li>Telefon numaranız veya posta adresiniz</li>
                     <li>Konum verileri</li>
                     <li>Kişiler veya adres defteri bilgileri</li>
-                    <li>Fotoğraf, video veya medya dosyaları</li>
-                    <li>Seanslara yazdığınız notlar ve geri bildirimler — bunlar cihazınızdan hiç çıkmaz</li>
+                    <li>Cihaz arşivinizdeki fotoğraflar, videolar ve diğer medya dosyaları</li>
                 </ul>
 
                 <h2>3. Cihazınızda Saklanan Bilgiler</h2>
-                <p>Aşağıdaki veriler cihazınıza yazılır ve orada kalır:</p>
+                <p>Focusito aşağıdaki verileri cihazınızda saklar:</p>
                 <ul>
                     <li><strong>Odak Seansları:</strong> Süre, tamamlanma durumu ve sağladığınız geri bildirim</li>
                     <li><strong>Uygulama Tercihleri:</strong> Zamanlayıcı ayarları, tema tercihleri, dil seçimi</li>
                     <li><strong>İstatistikler:</strong> Odak geçmişiniz ve ilerleme verileriniz</li>
                 </ul>
-                <p>Bu veriler cihazınızda kalır ve uygulamayı kaldırdığınızda silinir. Tek istisna bölüm 4.4'te anlatılmıştır: bir yapay zekâ yorumu üretmek için seansın sayısal verileri sunucumuza ve oradan Google Gemini'ye gönderilir. Yazdığınız geri bildirim bu isteğin parçası değildir.</p>
+                <p>Focusito’yu kaldırmak cihazdaki uygulama kayıtlarını siler. Hesap verileri ve Premium yedekleri silinene kadar bulutta saklanır. Yapay zekâ yorumları ve yedekleme için cihaz dışına gönderilen veriler 4.4 ve 4.6. bölümlerde açıklanır.</p>
 
                 <h2>4. Üçüncü Taraf Hizmetleri</h2>
                 <p>Uygulama işlevselliğini geliştirmek için aşağıdaki üçüncü taraf hizmetlerini kullanıyoruz:</p>
@@ -346,7 +351,7 @@
                 </ul>
 
                 <h3>4.4 Yapay Zekâ Yorumları (Firebase sunucumuz üzerinden Google Gemini)</h3>
-                <p>Focusito; bir odak seansınız, haftanız, ayınız ve seriniz hakkında yazılı yorum üretebilir. Bunun için uygulama, ilgili seans(lar)ın verilerini kendi Firebase Cloud Function sunucumuza gönderir; sunucu bunları Google Gemini'ye iletir ve üretilen metni geri döndürür. Gönderilenler:</p>
+                <p>Yapay zekâ yorumu sunan sürümlerde Focusito, ilgili odak verilerini Firebase Cloud Function hizmetimize gönderir. Bu hizmet, yorum için gereken verileri Google Gemini’ye iletir. Bu veriler şunları içerebilir:</p>
                 <ul>
                     <li>Planlanan ve gerçekleşen seans süresi</li>
                     <li>Seansın tamamlanıp tamamlanmadığı</li>
@@ -357,13 +362,16 @@
                     <li>Yanıtın aynı dilde dönmesi için uygulama diliniz</li>
                 </ul>
                 <p><strong>Gönderilmeyenler:</strong> adınız, e-posta adresiniz, yazdığınız geri bildirim ve notlar, konumunuz ve cihaz tanımlayıcılarınız.</p>
-                <p>İstek kimlik doğrulamalı olduğu için, günlük kullanım sınırlarının uygulanabilmesi amacıyla Focusito hesap tanımlayıcınızla ilişkilendirilir (bkz. 4.5). Bir odak seansını bitirdiğinizde — tamamlasanız da erken durdursanız da — ve haftalık, aylık veya seri raporunu açtığınızda, yalnızca günlük hakkınız kaldıysa istek gönderilir. Çevrimdışıyken veya hakkınız bittiğinde hiçbir şey gönderilmez.</p>
+                <p>İstek kimlik doğrulamalı olduğu için, günlük kullanım sınırlarının uygulanabilmesi amacıyla Focusito hesap tanımlayıcınızla ilişkilendirilir (bkz. 4.5). Bu işlem, yapay zekâ yorumu üretilirken uygulanır.</p>
 
                 <h3>4.5 Firebase Authentication (Google)</h3>
-                <p>Focusito, Google veya Apple ile giriş yapmanızı gerektirir. Bunun için Firebase Authentication kullanıyoruz; bu da seçtiğiniz hesaba ait e-posta adresinin bizim tarafımızdan görülebildiği anlamına gelir. Bu tanımlayıcı, abonelik durumunuzun ve günlük yapay zekâ kullanım sınırlarınızın uygulanmasını ve verilerinizin yeni bir cihaza taşınmasını sağlar. Şifrenizi almıyoruz — giriş işlemi tamamen Google veya Apple tarafından yürütülür.</p>
+                <p>Focusito, platformunuza göre e-posta ve şifre, Google veya Apple ile giriş için Firebase Authentication kullanır. Erişiminizi ve aboneliğinizi yönetmek için hesap kimliğinizi, e-posta adresinizi ve hesabınız için sağlanan görünen ad veya profil görseli bağlantısını kullanırız. Giriş bilgilerinizi Firebase veya seçtiğiniz giriş sağlayıcısı işler.</p>
+
+                <h3>4.6 Cloud Firestore yedekleri ve bağlı cihazlar (Google)</h3>
+                <p>Premium hesaplarda çıkış yaparken uygun odak seansları, seans geri bildirimleri, seans ve ay notları ile kaydettiğiniz odak niyeti hesap kimliğinizle Cloud Firestore’a yedeklenir. Başka bir cihazda giriş yaptığınızda bu veriler geri yüklenebilir. Cihaz erişimini yönetmek ve bildirim göndermek için bağlı cihaz tanımlayıcılarını ve varsa bildirim belirteçlerini de saklarız.</p>
 
                 <h2>5. Veri Güvenliği</h2>
-                <p>Seanslarınız ve istatistikleriniz cihazınızda durduğundan, güvenlikleri büyük ölçüde cihazınızın güvenlik önlemlerine bağlıdır. Bölüm 4'te anlatılan istekler şifreli bağlantılar üzerinden iletilir. Şunları öneriyoruz:</p>
+                <p>Yerel kayıtlarınız cihaz güvenlik ayarlarınızla korunur. Bulut yedekleri Focusito hesabınıza bağlıdır. Bölüm 4'te anlatılan istekler şifreli bağlantılar üzerinden iletilir. Şunları öneriyoruz:</p>
                 <ul>
                     <li>Cihaz şifresi veya biyometrik kilit kullanma</li>
                     <li>Cihazınızın işletim sistemini güncel tutma</li>
@@ -379,10 +387,14 @@
                 <p>Şu haklara sahipsiniz:</p>
                 <ul>
                     <li><strong>Cihazdaki verilerinizi silme:</strong> Uygulamayı kaldırmak cihazda saklanan her şeyi — seanslarınızı, istatistiklerinizi ve tercihlerinizi — kaldırır</li>
-                    <li><strong>Hesabınızı silme:</strong> Uygulamayı kaldırmak, hesap tanımlayıcınızı ve kullanım sayaçlarınızı sunucumuzdan silmez. Aşağıdaki adresten bize yazın, silelim</li>
-                    <li><strong>Analitiklerden çıkma:</strong> Cihaz ayarlarınızda reklam izlemeyi sınırlayabilirsiniz</li>
+                    <li><strong>Hesabınızı ve bulut verilerinizi silme:</strong> Aşağıdaki adımları izleyin</li>
                     <li><strong>Bilgi talep etme:</strong> Gizlilikle ilgili sorularınız için bizimle iletişime geçin</li>
                 </ul>
+
+                <h3 id="account-deletion-tr">Focusito hesabınızı silme</h3>
+                <p>Focusito’da Ayarlar’ı açın ve Hesabı Sil’i seçin. Kimliğinizi yeniden doğrulamanız istenebilir. Uygulamaya erişemiyorsanız Focusito hesabınıza bağlı e-posta adresinden <a href="mailto:mtngnr7@gmail.com?subject=Focusito%20hesap%20silme">hesap silme talebi gönderin</a>. Şifrenizi paylaşmayın.</p>
+                <p>Hesap silme işlemi giriş kaydınızı kaldırır ve Focusito bulut yedeğiniz ile ilgili hesap kayıtlarının silinmesini başlatır. App Store ve Google Play abonelikleri mağaza hesabınızdan ayrı olarak yönetilir.</p>
+                <p>Otomatik iptal yapılamazsa Focusito hesabınızı sildikten sonra Apple Hesabı ayarlarından <a href="https://support.apple.com/102571">Focusito’nun Apple ile Giriş erişimini kaldırabilirsiniz</a>.</p>
 
                 <div class="contact">
                     <h3>İletişim</h3>
@@ -391,7 +403,7 @@
                 </div>
             </div>
 
-            <p class="date">Last Updated / Son Güncelleme: August 2026</p>
+            <p class="date">Last Updated / Son Güncelleme: 2026-12-03</p>
         </div>
     </div>
 
