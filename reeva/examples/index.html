@@ -58,6 +58,8 @@
       <a href="#pair">Both styles</a><a href="#booth">90s Photo Booth</a><a href="#editorial">B&amp;W Editorial</a>
       <a href="#zoom">Slow zoom</a><a href="#turn">Turn and smile</a><a href="#wide">Pull back</a>
     </nav>
+    <p><small>We count example views and button clicks by source and style without cookies or visitor IDs.
+      <a href="../privacy-policy/">Privacy</a></small></p>
   </main>
   <script>
     const get = id => document.getElementById(id);
@@ -72,12 +74,24 @@
       ['turn', ['Turn to the camera and smile', motion]],
       ['wide', ['Pull back to reveal the scene', motion]]
     ]);
-    const channel = new URLSearchParams(location.search).get('source');
-    if (['reels', 'tiktok', 'shorts'].includes(channel)) {
-      const url = new URL(get('android').href);
-      url.searchParams.set('utm_source', channel);
-      url.searchParams.set('utm_campaign', 'reeva_pair_154');
-      get('android').href = url.href;
+    const source = new URLSearchParams(location.search).get('source');
+    const channel = ['reels', 'story', 'tiktok', 'shorts'].includes(source) ? source : 'direct';
+    const playStore = get('android').href;
+    let current;
+    function count(action) {
+      if (!current || location.origin !== 'https://metinguner7.github.io' ||
+          navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+      try {
+        fetch('https://bvjtsgrpqdfhnsqbscux.supabase.co/functions/v1/web-count', {
+          method: 'POST', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer',
+          redirect: 'error', body: [channel, current, action].join('/')
+        }).catch(() => {});
+      } catch { /* Metrics must never interrupt navigation. */ }
+    }
+    for (const id of ['ios', 'android', 'open']) {
+      get(id).addEventListener('click', event => {
+        if (event.isTrusted && !event.defaultPrevented) count(id);
+      });
     }
     function showExample() {
       const slug = location.hash.slice(1) || 'pair';
@@ -86,11 +100,21 @@
       get('title').textContent = title;
       get('instructions').textContent = instructions;
       const camera = ['zoom', 'turn', 'wide'].includes(slug);
+      const url = new URL(playStore);
+      if (channel !== 'direct' && idea) {
+        url.searchParams.set('utm_source', channel);
+        url.searchParams.set('utm_campaign', camera ? 'reeva_motion_154' : 'reeva_pair_154');
+      }
+      get('android').href = url.href;
       get('category').textContent = camera ? 'Camera moves' : 'Starter styles';
       get('portraits').hidden = camera;
       get('open').hidden = !idea;
       if (idea) get('open').href = 'app.mghg.reeva://example/' + slug;
       else get('open').removeAttribute('href');
+      if (current !== slug) {
+        current = idea ? slug : undefined;
+        count('view');
+      }
       for (const link of document.querySelectorAll('.ideas a')) {
         if (link.hash === '#' + slug) link.setAttribute('aria-current', 'true');
         else link.removeAttribute('aria-current');
