@@ -542,3 +542,15 @@ body {
   .doc th, .doc td { padding: 10px; }
   .site-footer-inner { flex-direction: column; text-align: center; }
 }
+
+.hero .guide-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin: 26px auto 0;
+}
+.hero .guide-links a {
+  color: var(--accent-cyan);
+  text-underline-offset: 4px;
+}
