@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One portrait, two looks · Reeva</title>
+  <meta name="description" content="Compare 90s Photo Booth and B&amp;W Editorial, or pick a camera move to try in Reeva.">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <style>
+    main { padding-block:clamp(24px,6vw,84px) }
+    .showcase { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:5vw }
+    .showcase:has(.portraits[hidden]) { grid-template-columns: minmax(0, 680px); justify-content:center }
+    .portraits { display:grid; grid-template-columns:1fr 1fr; gap:12px }
+    .portraits a { color:inherit; text-align:center; font-size:clamp(12px,1.6vw,16px) }
+    img { display:block; width:100%; height:auto; aspect-ratio:4/6; object-fit:cover; border-radius:18px; margin-bottom:10px }
+    h1 { font-size:clamp(36px,5vw,66px); line-height:1.04; letter-spacing:-.045em; margin:0 0 20px }
+    p { color:var(--text-secondary); max-width:56ch }
+    .cta-row { justify-content:flex-start; gap:10px; margin-block:20px }
+    .btn { padding:13px 19px }
+    .ideas { margin-top:36px; border-top:1px solid var(--border-strong); padding:18px 0; display:flex; flex-wrap:wrap; gap:12px 24px }
+    .ideas a { color:var(--text-primary); text-decoration:underline; text-underline-offset:5px }
+    .ideas a[aria-current] { color:var(--accent-cyan) }
+    .eyebrow { color:#f7a8d6; font-weight:650; letter-spacing:.1em; font-size:12px; text-transform:uppercase }
+    [hidden] { display:none }
+    @media(max-width:760px) {
+      .showcase { grid-template-columns:1fr; gap:24px }
+      .portraits { max-width:420px; margin-inline:auto }
+      img { aspect-ratio:4/5; object-position:50% 35% }
+      .btn { font-size:14px; padding:12px 15px }
+    }
+  </style>
+</head>
+<body>
+  <nav class="site-nav"><div class="container site-nav-inner">
+    <a class="brand" href="../"><span class="brand-mark">R</span>Reeva</a>
+    <a href="../support/">Support</a>
+  </div></nav>
+  <main class="container">
+    <section class="showcase">
+      <div class="portraits" id="portraits">
+        <a href="#booth"><img src="photo_booth_90s.jpg" width="768" height="1344" alt="A smiling portrait in front of a pink curtain">90s Photo Booth</a>
+        <a href="#editorial"><img src="bw_fashion_editorial.jpg" width="768" height="1344" alt="A high-contrast monochrome portrait">B&amp;W Editorial</a>
+      </div>
+      <div>
+        <p class="eyebrow" id="category">Starter styles</p>
+        <h1 id="title" aria-live="polite">One portrait, two looks</h1>
+        <p id="instructions">Make two separate 5-second videos from one photo. Each style costs 50 credits at standard quality. A 100-credit pack covers both without a subscription.</p>
+        <div class="cta-row">
+          <a id="ios" class="btn btn-primary" href="https://apps.apple.com/app/id6772465303">App Store</a>
+          <a id="android" class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=app.mghg.reeva">Google Play</a>
+        </div>
+        <p>Already installed? Close any open draft and go to Home.</p>
+        <a id="open" href="app.mghg.reeva://example/pair">Open in Reeva →</a>
+        <p><small>Use Reeva 1.5.3 or later. Check the cost before you start. HD and other options can cost more.</small></p>
+      </div>
+    </section>
+    <nav class="ideas" aria-label="Choose an example">
+      <a href="#pair">Both styles</a><a href="#booth">90s Photo Booth</a><a href="#editorial">B&amp;W Editorial</a>
+      <a href="#zoom">Slow zoom</a><a href="#turn">Turn and smile</a><a href="#wide">Pull back</a>
+    </nav>
+  </main>
+  <script>
+    const get = id => document.getElementById(id);
+    const pair = get('instructions').textContent;
+    const style = 'Choose this style in Reeva and add a portrait. A 5-second video at standard quality costs 50 credits. You can buy credits without a subscription.';
+    const motion = 'Choose Animate my photo, edit the motion and add a photo. Choose the engine and duration to see the credit cost before you create.';
+    const ideas = new Map([
+      ['pair', ['One portrait, two looks', pair]],
+      ['booth', ['90s Photo Booth', style]],
+      ['editorial', ['B&W Editorial', style]],
+      ['zoom', ['A slow zoom with a hint of breeze', motion]],
+      ['turn', ['Turn to the camera and smile', motion]],
+      ['wide', ['Pull back to reveal the scene', motion]]
+    ]);
+    const channel = new URLSearchParams(location.search).get('source');
+    if (['reels', 'tiktok', 'shorts'].includes(channel)) {
+      const url = new URL(get('android').href);
+      url.searchParams.set('utm_source', channel);
+      url.searchParams.set('utm_campaign', 'reeva_pair_154');
+      get('android').href = url.href;
+    }
+    function showExample() {
+      const slug = location.hash.slice(1) || 'pair';
+      const idea = ideas.get(slug);
+      const [title, instructions] = idea || ideas.get('pair');
+      get('title').textContent = title;
+      get('instructions').textContent = instructions;
+      const camera = ['zoom', 'turn', 'wide'].includes(slug);
+      get('category').textContent = camera ? 'Camera moves' : 'Starter styles';
+      get('portraits').hidden = camera;
+      get('open').hidden = !idea;
+      if (idea) get('open').href = 'app.mghg.reeva://example/' + slug;
+      else get('open').removeAttribute('href');
+      for (const link of document.querySelectorAll('.ideas a')) {
+        if (link.hash === '#' + slug) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      }
+    }
+    window.addEventListener('hashchange', () => {
+      showExample();
+      window.scrollTo(0, 0);
+    });
+    showExample();
+  </script>
+</body>
+</html>
