@@ -95,3 +95,15 @@ for (const options of [
 ]) {
   assert.deepEqual(visit("photo-to-video", options), []);
 }
+// The counting note must be in the page's own language.
+for (const slug of Object.keys(routes)) {
+  const html = read("guides/" + slug + "/index.html");
+  const tr = html.includes('<html lang="tr">');
+  assert.equal(html.includes("çerez kullanmadan"), tr, slug);
+  assert.equal(html.includes("We count page views"), !tr, slug);
+}
+// The privacy policy must not deny the counters these pages run.
+const policy = read("privacy-policy/index.html");
+assert.ok(!policy.includes("does not run any analytics"));
+assert.ok(policy.includes("we count page views and taps on app or store links"));
+console.log("7 guides count views and store clicks; notes and privacy policy match.");
