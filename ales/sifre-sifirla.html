@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://zinffkugzsowvgtirkbn.supabase.co; form-action 'none'; base-uri 'none'">
+<title>ALES Matik — Yeni Şifre Belirle</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { max-width: 440px; margin: 0 auto; padding: 48px 20px 80px;
+         font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         color: #1a1f2e; background: #fff; }
+  h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 8px; }
+  .marka { font-weight: 600; color: #2563eb; margin: 0 0 20px; }
+  label { display: block; font-weight: 600; margin: 20px 0 6px; }
+  input[type=password], input[type=text] { width: 100%; padding: 12px; font: inherit; color: inherit;
+         background: transparent; border: 1px solid #8a93a5; border-radius: 10px; }
+  .goster { display: flex; align-items: center; gap: 8px; font-weight: 400; margin: 14px 0 0; }
+  button { width: 100%; margin-top: 22px; padding: 13px; font: inherit; font-weight: 600; color: #fff;
+         background: #2563eb; border: 0; border-radius: 10px; cursor: pointer; }
+  button:disabled { opacity: .6; cursor: default; }
+  input:focus-visible, button:focus-visible { outline: 3px solid #93b4f8; outline-offset: 2px; }
+  #hata { color: #b42318; margin: 14px 0 0; min-height: 1.6em; }
+  #eposta { overflow-wrap: anywhere; }
+  [hidden] { display: none !important; }
+  @media (prefers-color-scheme: dark) { body { color: #e6e9ef; background: #0f1420; } .marka { color: #6ea8ff; } #hata { color: #ff9b90; } }
+</style>
+</head>
+<body>
+<p class="marka">ALES Matik</p>
+
+<main id="form-bolumu" hidden>
+  <h1>Yeni şifre belirle</h1>
+  <p id="hesap" hidden>Hesap: <strong id="eposta"></strong></p>
+  <form id="form" novalidate>
+    <input type="text" id="kullanici" autocomplete="username" hidden>
+    <label for="sifre">Yeni şifre</label>
+    <input type="password" id="sifre" autocomplete="new-password" maxlength="72" aria-describedby="kural hata">
+    <div id="kural">En az 6 karakter.</div>
+    <label for="tekrar">Yeni şifre (tekrar)</label>
+    <input type="password" id="tekrar" autocomplete="new-password" maxlength="72" aria-describedby="hata">
+    <label class="goster"><input type="checkbox" id="goster"> Şifreyi göster</label>
+    <p id="hata" role="alert"></p>
+    <button id="kaydet" type="submit">Şifreyi kaydet</button>
+  </form>
+</main>
+
+<main id="tamam" hidden>
+  <h1 tabindex="-1">Şifren değişti</h1>
+  <p>ALES Matik uygulamasını aç, e-posta adresin ve yeni şifrenle giriş yap. Bu sayfayı kapatabilirsin.</p>
+</main>
+
+<main id="gecersiz" hidden>
+  <h1 tabindex="-1">Bu bağlantı artık geçerli değil</h1>
+  <p>Şifre bağlantıları bir kez kullanılabilir ve kısa süre sonra geçerliliğini yitirir. Yeni bir bağlantı için:</p>
+  <ol>
+    <li>ALES Matik uygulamasını aç.</li>
+    <li>Giriş ekranında <strong>Şifremi unuttum</strong>’a dokun ve e-posta adresini yaz.</li>
+    <li>Gelen <strong>en son</strong> e-postadaki bağlantıya dokun.</li>
+  </ol>
+  <p>Hesabını Google veya Apple ile açtıysan şifreye ihtiyacın yok. Giriş ekranında aynı düğmeyi kullanman yeterli.</p>
+</main>
+
+<noscript><p>Şifreni belirlemek için tarayıcında JavaScript’i aç ve bağlantıya yeniden dokun.</p></noscript>
+
+<script>
+(function () {
+  'use strict';
+  var API = 'https://zinffkugzsowvgtirkbn.supabase.co/auth/v1';
+  var ANAHTAR = 'sb_publishable_pAOFXFleqJksOhEDSe8oXw_rr5hpRtq'; // herkese açık istemci anahtarı (publishable)
+  var $ = function (id) { return document.getElementById(id); };
+  var p = new URLSearchParams(location.hash.slice(1));
+  var token = p.get('type') === 'recovery' ? p.get('access_token') : null;
+  // Oturum bilgisi adres çubuğunda ve geçmişte kalmasın.
+  history.replaceState(null, '', location.pathname);
+
+  function goster(id) {
+    ['form-bolumu', 'tamam', 'gecersiz'].forEach(function (x) { $(x).hidden = x !== id; });
+    var h = $(id).querySelector('h1[tabindex]');
+    if (h) h.focus();
+  }
+  function istek(yol, metod, govde) {
+    return fetch(API + yol, {
+      method: metod,
+      headers: { apikey: ANAHTAR, Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+      body: govde ? JSON.stringify(govde) : undefined
+    });
+  }
+
+  // Aynı sekmede yeni bir bağlantı açılırsa yalnız # değişir; sayfayı yeniden kur.
+  window.addEventListener('hashchange', function () { if (location.hash.length > 1) location.reload(); });
+
+  if (!token) { goster('gecersiz'); return; }
+
+  try {
+    var orta = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+    var bilgi = JSON.parse(atob(orta));
+    if (bilgi.email) { $('eposta').textContent = bilgi.email; $('kullanici').value = bilgi.email; $('hesap').hidden = false; }
+  } catch (e) { /* e-posta gösterilemezse form yine çalışır */ }
+  goster('form-bolumu');
+
+  $('goster').addEventListener('change', function () {
+    $('sifre').type = $('tekrar').type = this.checked ? 'text' : 'password';
+  });
+
+  $('form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var s = $('sifre').value, hata = $('hata');
+    hata.textContent = '';
+    if (s.length < 6) { hata.textContent = 'Şifre en az 6 karakter olmalı.'; $('sifre').focus(); return; }
+    if (new TextEncoder().encode(s).length > 72) { hata.textContent = 'Şifre çok uzun, daha kısa bir şifre yaz.'; $('sifre').focus(); return; }
+    if (s !== $('tekrar').value) { hata.textContent = 'İki şifre aynı değil.'; $('tekrar').focus(); return; }
+    var b = $('kaydet');
+    b.disabled = true; b.textContent = 'Kaydediliyor…';
+    try {
+      var r = await istek('/user', 'PUT', { password: s });
+      if (r.ok) {
+        $('form').reset();
+        // Yalnız bu sayfanın geçici oturumunu kapat.
+        istek('/logout?scope=local', 'POST').catch(function () {});
+        token = null;
+        goster('tamam');
+        return;
+      }
+      var j = await r.json().catch(function () { return {}; });
+      var kod = j.error_code || j.code;
+      if (kod === 'same_password') hata.textContent = 'Yeni şifre eskisiyle aynı olamaz.';
+      else if (kod === 'weak_password') hata.textContent = 'Bu şifre çok zayıf, daha güçlü bir şifre yaz.';
+      else if (r.status === 429) hata.textContent = 'Çok fazla deneme yapıldı. Birkaç dakika sonra yeniden dene.';
+      else if (r.status === 401 || r.status === 403) { token = null; goster('gecersiz'); return; }
+      else hata.textContent = 'Şifre kaydedilemedi. Biraz sonra yeniden dene.';
+    } catch (x) {
+      hata.textContent = 'Bağlantı kurulamadı. İnternetini kontrol edip yeniden dene.';
+    }
+    b.disabled = false; b.textContent = 'Şifreyi kaydet';
+  });
+})();
+</script>
+</body>
+</html>
