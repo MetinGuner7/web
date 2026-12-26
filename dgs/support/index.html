@@ -6,6 +6,9 @@
     <title>Destek - DGS Matik</title>
     <link rel="stylesheet" href="../shared/style.css">
     <style>
+        .support-container a:not(.contact-card) {
+            color: var(--accent-blue);
+        }
         .support-container {
             max-width: 720px;
             margin: 0 auto;
@@ -75,72 +78,65 @@
 </head>
 <body>
 
-<!-- Hero Section -->
-<div class="hero-section hero-green">
+<div class="hero-section hero-blue">
     <div class="hero-icon">💬</div>
     <h1>Destek</h1>
-    <p class="hero-subtitle">DGS Matik - Sinav Hazirlik Platformu</p>
+    <p class="hero-subtitle">DGS Matik</p>
 </div>
 
 <div class="support-container">
 
-    <!-- Iletisim -->
-    <div class="content-section">
-        <h2>Bize Ulasin</h2>
-        <p>Soru, oneri veya sorunlariniz icin asagidaki kanallardan bize ulasabilirsiniz.</p>
+    <h2>Bize ulaşın</h2>
+    <p>Soru, öneri veya sorunlarınız için yazın.</p>
 
-        <a href="mailto:dgsmatik@gmail.com" class="contact-card">
-            <span class="contact-icon">📧</span>
-            <div class="contact-info">
-                <h3>E-posta</h3>
-                <p>dgsmatik@gmail.com</p>
-            </div>
-        </a>
-    </div>
+    <a href="mailto:dgsmatik@gmail.com" class="contact-card">
+        <div class="contact-icon">📧</div>
+        <div class="contact-info">
+            <h3>E-posta</h3>
+            <p>dgsmatik@gmail.com</p>
+        </div>
+    </a>
 
-    <!-- SSS -->
-    <div class="content-section">
-        <h2>Sikca Sorulan Sorular</h2>
+    <h2>Sık sorulan sorular</h2>
 
-        <details class="faq-item">
-            <summary>Uygulama cevrimdisi calisiyor mu?</summary>
-            <div class="faq-answer">
-                Evet! Soru bankasi ve konu anlatimi icerikleri cihaziniza indirildikten sonra internet baglantisi olmadan da calisabilirsiniz.
-            </div>
-        </details>
+    <details class="faq-item">
+        <summary>Uygulama çevrimdışı çalışıyor mu?</summary>
+        <div class="faq-answer">Evet. İndirilmiş soruları internet olmadan çözebilirsiniz. Konu anlatımı sayfaları, AI Koç ve ilk kez açılan Plus denemeleri internet ister.</div>
+    </details>
 
-        <details class="faq-item">
-            <summary>Premium aboneligimi nasil iptal edebilirim?</summary>
-            <div class="faq-answer">
-                iOS: Ayarlar > Apple ID > Abonelikler > DGS Matik > Aboneligi Iptal Et<br><br>
-                Android: Google Play Store > Abonelikler > DGS Matik > Aboneligi Iptal Et
-            </div>
-        </details>
+    <details class="faq-item">
+        <summary>DGS Matik Plus aboneliğimi nasıl iptal ederim?</summary>
+        <div class="faq-answer"><strong>iPhone:</strong> Ayarlar &gt; Apple Hesabı &gt; Abonelikler &gt; DGS Matik &gt; Aboneliği İptal Et<br><strong>Android:</strong> Google Play Store &gt; Profil &gt; Ödemeler ve abonelikler &gt; Abonelikler &gt; DGS Matik</div>
+    </details>
 
-        <details class="faq-item">
-            <summary>Hesabimi nasil silebilirim?</summary>
-            <div class="faq-answer">
-                Uygulama ici Profil > Ayarlar bolumunden hesabinizi silebilirsiniz. Ayrica dgsmatik@gmail.com adresine e-posta gondererek de hesap silme talebinde bulunabilirsiniz. Talebiniz 30 gun icinde islenecektir.
-            </div>
-        </details>
+    <details class="faq-item">
+        <summary>Plus aldım ama açılmadı, ne yapmalıyım?</summary>
+        <div class="faq-answer">Satın aldığınız mağaza hesabıyla giriş yaptığınızdan emin olun ve Plus ekranındaki satın alımları geri yükleme seçeneğine dokunun. Düzelmezse bize yazın.</div>
+    </details>
 
-        <details class="faq-item">
-            <summary>Farkli bir cihazda giris yapabilir miyim?</summary>
-            <div class="faq-answer">
-                Evet! Ayni e-posta ve sifrenizle istediginiz cihazdan giris yapabilirsiniz. Ilerlemeniz ve istatistikleriniz hesabiniza baglidir.
-            </div>
-        </details>
+    <details class="faq-item">
+        <summary>Hesabımı nasıl silebilirim?</summary>
+        <div class="faq-answer">Uygulamada Profil &gt; Hesabı Sil. Ayrıntılar ve e-postayla silme: <a href="../delete-account/">Hesap ve veri silme</a>.</div>
+    </details>
 
-        <details class="faq-item">
-            <summary>Soru veya icerik hatasi bildirmek istiyorum.</summary>
-            <div class="faq-answer">
-                dgsmatik@gmail.com adresine hatali sorunun ekran goruntusunu ve konusunu belirterek e-posta gonderebilirsiniz. En kisa surede duzeltilecektir.
-            </div>
-        </details>
-    </div>
+    <details class="faq-item">
+        <summary>Başka bir telefonda giriş yapabilir miyim?</summary>
+        <div class="faq-answer">Evet. Profiliniz ve aboneliğiniz hesabınızla gelir. Çözdüğünüz sorular, deneme sonuçları ve istatistikler ise telefonda saklanır; yeni telefona taşınmaz.</div>
+    </details>
+
+    <details class="faq-item">
+        <summary>Hatalı bir soru buldum, nasıl bildiririm?</summary>
+        <div class="faq-answer">Uygulamada sorunun üzerindeki bildirme seçeneğini kullanın ya da ekran görüntüsünü dgsmatik@gmail.com adresine gönderin.</div>
+    </details>
+
+    <details class="faq-item">
+        <summary>Uygulama ÖSYM'ye mi ait?</summary>
+        <div class="faq-answer">Hayır. DGS Matik bağımsız bir uygulamadır; ÖSYM ya da başka bir resmî kurumla bağlantısı yoktur. Resmî bilgiler: <a href="https://www.osym.gov.tr">osym.gov.tr</a></div>
+    </details>
 
     <div class="footer-note">
-        <p>DGS Matik &copy; 2026 Tum haklari saklidir.</p>
+        <p><a href="../privacy-policy/">Gizlilik Politikası</a> · <a href="../delete-account/">Hesap silme</a></p>
+        <p>DGS Matik &copy; 2026 Tüm hakları saklıdır.</p>
     </div>
 
 </div>
