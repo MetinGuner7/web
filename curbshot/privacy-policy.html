@@ -56,13 +56,13 @@
 
 <main>
   <h1>CurbShot — Privacy Policy</h1>
-  <p class="meta">Last updated: October 8, 2026 &middot; Applies to the CurbShot app for iOS and Android</p>
+  <p class="meta">Last updated December 28, 2026 &middot; Applies to the CurbShot app for iOS and Android</p>
 
   <p class="lead">
     <strong>The short version.</strong> CurbShot has no accounts and asks for no personal
-    details — no name, no email, no password. Your photos stay on your phone. When you use
-    an AI tool, a copy of that one photo is sent for processing and is not kept on our
-    servers afterwards. We do not use advertising identifiers, we do not track you across
+    details — no name, no email, no password. Your photo library stays on your device. When you use
+    an AI tool, the selected image, which may include your applied design, is sent for
+    processing. We keep records of AI usage and credit transactions. We do not use advertising identifiers, we do not track you across
     apps or websites, and we do not sell or share your personal information.
   </p>
 
@@ -76,8 +76,8 @@
   <p>
     On first launch the app creates an <strong>anonymous identifier</strong> for you through
     our authentication provider. It is a random identifier with no email address, name,
-    phone number or password attached, and it exists for one reason: to hold your credit
-    balance so your purchases follow you between app launches. You are never asked to sign
+    phone number or password attached. It links your credit balance, purchases, edit jobs
+    and AI processing costs across app launches. You are never asked to sign
     in and there is no way to do so in this version.
   </p>
 
@@ -96,12 +96,35 @@
     of your library.
   </p>
 
+  <h3>Room measurements, material samples and design drafts</h3>
+  <p>
+    You can preview colors and materials without sending a photo to our AI provider.
+    The app processes material samples on your device. A saved design can contain
+    cropped sample images, selected areas, dimensions, quantities and prices you enter.
+    A draft may also be saved before opening the credit store so you can return to it.
+    Local render jobs can keep the layers needed to complete a design.
+  </p>
+  <p>
+    If you choose to measure a surface, the camera and motion sensors help estimate its area.
+    On supported iOS devices this uses Apple RoomPlan. On Android, Google provides
+    <a href="https://play.google.com/store/apps/details?id=com.google.ar.core">Google Play Services for AR</a>
+    (ARCore) under the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.
+    CurbShot uses the area you accept and does not upload a room scan to our AI provider.
+    You can enter measurements manually instead.
+  </p>
+  <p>
+    Delete the source photo or project in CurbShot to remove its local drafts and results.
+    Photos in your system library and copies you save or share outside CurbShot are separate.
+    Delete those copies where you saved them.
+  </p>
+
   <h3>What happens when you use an AI tool</h3>
   <p>
-    Enhance, Declutter and Virtual Staging cannot run on the phone. When you start one of
-    them, a copy of <em>that single photo</em> is sent over an encrypted connection to our
-    processing service, which passes it to our AI provider to perform the edit and returns
-    the result to your device.
+    For AI enhancements, object removal, virtual staging and design generation, the app
+    sends the image for the requested operation through Supabase to fal.ai using encrypted
+    connections. For a layered design, this is the room image with your chosen colors and
+    materials applied. Parts of a custom sample visible in the design are included.
+    Material order totals and unit prices are not needed for the render.
   </p>
   <ul>
     <li><strong>We do not store your photos on our servers.</strong> The image is passed
@@ -134,9 +157,16 @@
   <p>
     So that an edit survives you closing the app, we store a small job record: an internal
     job id, which operation you asked for, its status, timestamps, your anonymous
-    identifier, your device identifier, and a temporary link to the finished image. It
+    identifier, your device identifier, and temporary links to the input or finished image. It
     contains no photo content. <strong>These records are deleted automatically 7 days after
     the job finishes.</strong>
+  </p>
+
+  <p>
+    We separately record AI requests for cost accounting. These records link your
+    anonymous identifier to operation and request identifiers, the model, processing
+    status, times and estimated or reported provider cost. They contain no image or
+    prompt. Refunding credits does not delete the cost record.
   </p>
 
   <h2>3. Device identifier</h2>
@@ -168,6 +198,15 @@
     the store's transaction and event identifiers, and your anonymous identifier.
   </p>
   <p>
+    <strong>If you installed CurbShot after tapping an ad we ran on the App Store</strong>
+    (iOS only), the app asks Apple for an attribution token and passes it to RevenueCat,
+    which asks Apple which campaign and search term the tap came from. That is how we
+    learn whether an ad was worth running. It uses Apple's own AdServices framework: no
+    advertising identifier, no permission prompt, no tracking across apps or websites,
+    and nothing that identifies you or your device. The answer is a campaign name and a
+    search term, attached to the same anonymous identifier as your purchases.
+  </p>
+  <p>
     Because this version has no accounts, <strong>credits live on the device that bought
     them</strong>. Subscriptions can be restored from your store account; consumable credit
     packs cannot be restored by the stores. The app says this at the point of purchase.
@@ -176,15 +215,35 @@
   <h2>5. Diagnostics and product analytics</h2>
   <p>
     <strong>Crash reports (Firebase Crashlytics).</strong> When the app crashes we receive a
-    report containing the crash itself, device model, operating system version, app version
-    and a short trail of the app's own log lines leading up to it. These logs describe app
-    activity such as queue and billing steps; they do not contain your photos.
+    report containing the crash itself, device model, operating system version, app version,
+    a test or production environment label and a short trail of the app's own log lines.
+    These logs describe activity such as queue and billing steps. They do not contain your photos.
   </p>
   <p>
-    <strong>Product analytics (Firebase Analytics).</strong> The app reports three events:
-    a listing was created, photos were imported, and a staged result was accepted, plus the
-    events Firebase collects automatically such as app opens. These carry counts, not
-    content, and no advertising identifier.
+    <strong>Product analytics (Firebase Analytics).</strong> To find out where the app gets
+    in people's way, it reports which screens are opened and which tools are used:
+    onboarding pages, photos being imported, a listing being created, AI edits being
+    requested, started and whether they succeeded or failed (with a fixed reason code when they
+    fail), a staged result being accepted, a credit-limit message being shown, the purchase
+    screen being opened and whether its products loaded, a purchase being started and how it ended, how
+    a restore of purchases ended, an export
+    starting and whether it finished or failed, the share sheet being opened, the rating prompt being requested, and an
+    AI-content report being sent. A purchase is described only by its kind &mdash; a single design render, a credit
+    pack, Pro monthly or Pro yearly &mdash; never by its price. Every value the app sends is
+    a count or a word from a fixed list.
+  </p>
+  <p>
+    <strong>Analytics never receives your photos, listing titles or addresses, anything you
+    type (including the comment on a report), your anonymous identifier or any other
+    identifier we assign, and no advertising identifier.</strong> Separately from the
+    events above, Firebase collects some information on its own: app opens and sessions,
+    device model, operating system and app version, approximate country, and on Android
+    completed store purchases including their product and price.
+  </p>
+  <p>
+    <strong>You can switch product analytics off at any time</strong> in Settings &rarr;
+    Storage &amp; privacy &rarr; Share usage analytics. It takes effect immediately and stays
+    off. Crash reports are not affected by that switch.
   </p>
   <p>
     <strong>Push messaging.</strong> The messaging component registers a device token with
@@ -202,7 +261,7 @@
 
   <h2>7. What CurbShot does not do</h2>
   <ul>
-    <li>No advertising, no ad networks, no advertising identifiers.</li>
+    <li>No ads inside the app, no ad networks in the app, no advertising identifiers.</li>
     <li>No selling or sharing of personal information, and no cross-context behavioural
       advertising.</li>
     <li>No access to contacts, calendar, microphone, device location, or your browsing.</li>
@@ -215,8 +274,8 @@
     <tr><th>Permission</th><th>Why</th><th>If you decline</th></tr>
     <tr>
       <td>Camera</td>
-      <td>Taking listing photos inside the app, with the level guide.</td>
-      <td>The camera screen is unavailable; importing from your library still works.</td>
+      <td>Taking photos of rooms and material samples, and measuring surfaces on supported devices.</td>
+      <td>You can import a photo and enter measurements manually.</td>
     </tr>
     <tr>
       <td>Photos</td>
@@ -233,9 +292,10 @@
   <h2>9. How long things are kept</h2>
   <table>
     <tr><th>Data</th><th>Retention</th></tr>
-    <tr><td>Photos, originals and edits on your device</td><td>Until you delete the listing or photo, or uninstall the app</td></tr>
+    <tr><td>Photos, local drafts, material samples, measurements and edits in the app</td><td>Until you delete the project or photo, or uninstall the app</td></tr>
     <tr><td>Photos sent for AI processing</td><td>Not stored by us; held temporarily by the AI provider to run the job</td></tr>
     <tr><td>Edit job records</td><td>Deleted automatically 7 days after the job finishes</td></tr>
+    <tr><td>AI cost records</td><td>Kept separately from temporary job records. Deleted when the associated anonymous identity is deleted.</td></tr>
     <tr><td>Credit ledger and anonymous identifier</td><td>Kept while the balance exists — it is the record of what you paid for</td></tr>
     <tr><td>Crash reports and analytics</td><td>For the period set by Google's Firebase retention settings</td></tr>
   </table>
@@ -251,12 +311,12 @@
   <p>We use these companies to run the service. They process data on our behalf and may store it in the United States.</p>
   <table>
     <tr><th>Provider</th><th>What it handles</th></tr>
-    <tr><td>Supabase</td><td>Anonymous identity, credit ledger, edit job records</td></tr>
-    <tr><td>fal.ai</td><td>The AI image processing itself — receives the photo, returns the result</td></tr>
+    <tr><td>Supabase</td><td>Anonymous identity, credit ledger, AI usage costs, edit requests and job records</td></tr>
+    <tr><td>fal.ai</td><td>AI image processing for selected photos or layered designs</td></tr>
     <tr><td>Cloudflare</td><td>Request routing, abuse limits, content reports</td></tr>
     <tr><td>Google (Firebase)</td><td>Crash reports, product analytics, messaging component</td></tr>
-    <tr><td>RevenueCat</td><td>Confirming store purchases</td></tr>
-    <tr><td>Apple &amp; Google</td><td>App distribution and payment processing</td></tr>
+    <tr><td>RevenueCat</td><td>Confirming store purchases; App Store ad attribution (iOS)</td></tr>
+    <tr><td>Apple &amp; Google</td><td>App distribution, payment processing and optional room measurement (RoomPlan or ARCore)</td></tr>
   </table>
   <p>
     We may also disclose information if required by law, or to investigate abuse of the
@@ -272,8 +332,9 @@
     <li><strong>Ask us to delete your server-side records</strong> — the anonymous
       identifier, credit ledger and any job records — by emailing the address below. Note
       that this also erases any unspent credits, which cannot be restored afterwards.</li>
-    <li><strong>Opt out of crash reporting and analytics</strong> by emailing us; we will
-      confirm what we can disable for you.</li>
+    <li><strong>Turn off product analytics</strong> in Settings &rarr; Storage &amp; privacy.
+      To opt out of crash reporting as well, email us; we will confirm what we can disable
+      for you.</li>
     <li><strong>Cancel a subscription</strong> in your Apple or Google account settings; the
       app links you there directly.</li>
   </ul>
@@ -319,6 +380,6 @@
   </p>
 
   <footer>
-    CurbShot &middot; Metin Güner &middot; Last updated October 8, 2026
+    CurbShot &middot; Metin Güner &middot; Last updated December 28, 2026
   </footer>
 </main>
